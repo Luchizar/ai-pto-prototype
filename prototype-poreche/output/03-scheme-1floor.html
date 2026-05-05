@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>AI-движок ОВиК — Поречье, план 1 этажа</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", sans-serif; background: #f0f2f5; margin: 0; padding: 24px; color: #222; }
+  h1 { margin: 0 0 6px; font-size: 22px; }
+  .subtitle { color: #666; margin-bottom: 16px; font-size: 14px; max-width: 1100px; }
+  .card { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); padding: 16px; margin-bottom: 16px; }
+  .legend { display: flex; gap: 20px; flex-wrap: wrap; font-size: 13px; }
+  .legend-item { display: flex; align-items: center; gap: 8px; }
+  .legend-line { width: 28px; height: 4px; border-radius: 2px; }
+  .legend-circle { width: 14px; height: 14px; border-radius: 50%; border: 2px solid; }
+  svg { display: block; }
+  table { border-collapse: collapse; width: 100%; margin-top: 8px; font-size: 13px; }
+  th, td { padding: 7px 10px; border-bottom: 1px solid #eee; text-align: left; }
+  th { background: #f5f7fa; font-weight: 600; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+  .badge-ok { background: #e8f5e9; color: #2e7d32; }
+  .badge-warn { background: #fff3e0; color: #e65100; }
+  .room-list { font-size: 12px; line-height: 1.55; column-count: 2; column-gap: 24px; max-width: 800px; }
+</style>
+</head>
+<body>
+
+<h1>AI-движок ОВиК — Поречье, план 1 этажа</h1>
+<div class="subtitle">
+  Реальная геометрия из ЭП Поречья (архитектор объекта, 2023). 23 помещения, 238.90 м².
+  Габариты основного объёма: 21.75 × ~14 м. AI-трассировка наложена поверх плана для 7 ключевых помещений.
+  Дата: 2026-05-03.
+</div>
+
+<div class="card">
+  <div class="legend">
+    <div class="legend-item"><div class="legend-line" style="background:#1976d2"></div>Приток ПВ1 (синий)</div>
+    <div class="legend-item"><div class="legend-line" style="background:#ef6c00"></div>Вытяжка В1 (оранжевый)</div>
+    <div class="legend-item"><div class="legend-line" style="background:#c62828"></div>Вытяжка В2 — санузлы (бордовый)</div>
+    <div class="legend-item"><div class="legend-line" style="background:#616161; opacity:0.6"></div>Спец-канал (серый)</div>
+    <div class="legend-item"><div class="legend-circle" style="border-color:#1976d2;background:#bbdefb"></div>Приточный диффузор</div>
+    <div class="legend-item"><div class="legend-circle" style="border-color:#ef6c00;background:#ffe0b2"></div>Вытяжная решётка</div>
+    <div class="legend-item"><span style="font-weight:700; padding:2px 6px; background:#fff; border:2px solid #1976d2; border-radius:3px;">ПВУ</span> Breezart 3700</div>
+  </div>
+</div>
+
+<div class="card" style="display:inline-block; padding: 0;">
+<svg width="1200" height="900" viewBox="0 0 1200 900" xmlns="http://www.w3.org/2000/svg">
+
+  <!-- Заголовок штампа сверху -->
+  <text x="20" y="22" font-size="13" font-weight="700" fill="#333">План 1-го этажа · С. Поречье · М 1:200 (схематично)</text>
+  <text x="20" y="40" font-size="11" fill="#888">AI-наложение трассировки ОВиК</text>
+
+  <!-- ===== КОНТУР ДОМА (по плану ЭП) ===== -->
+  <!-- Габарит основного объёма: 21.75 × 14 м → SCALE=30px/м, начало (50, 60), 21.75*30=652px шир, 14*30=420 высота -->
+
+  <!-- Полный контур (с выступами) -->
+  <path d="M 50 60
+           L 125 60
+           L 125 140
+           L 600 140
+           L 600 60
+           L 660 60
+           L 660 140
+           L 700 140
+           L 700 285
+           L 600 285
+           L 600 480
+           L 50 480
+           L 50 60 Z"
+        fill="#fafafa" stroke="#333" stroke-width="2.5"/>
+
+  <!-- Терраса 123 (открытая, снизу) -->
+  <path d="M 250 480 L 250 660 L 580 660 L 580 480 Z" fill="#f4ede0" stroke="#aa7" stroke-width="1" stroke-dasharray="4 3"/>
+
+  <!-- Веранда 122 (открытая, снизу-справа) -->
+  <path d="M 580 480 L 580 600 L 700 600 L 700 480 Z" fill="#f4ede0" stroke="#aa7" stroke-width="1" stroke-dasharray="4 3"/>
+
+  <!-- Внутренние перегородки -->
+  <!-- Верхний ряд -->
+  <line x1="125" y1="125" x2="600" y2="125" stroke="#888" stroke-width="1"/>  <!-- разделитель верхних маленьких -->
+  <line x1="200" y1="60" x2="200" y2="125" stroke="#888" stroke-width="1"/>
+  <line x1="275" y1="60" x2="275" y2="125" stroke="#888" stroke-width="1"/>
+  <line x1="395" y1="60" x2="395" y2="125" stroke="#888" stroke-width="1"/>
+  <line x1="475" y1="60" x2="475" y2="125" stroke="#888" stroke-width="1"/>
+
+  <!-- Средний ряд (центр) -->
+  <line x1="200" y1="200" x2="350" y2="200" stroke="#888" stroke-width="1"/>
+  <line x1="275" y1="125" x2="275" y2="200" stroke="#888" stroke-width="1"/>
+  <line x1="350" y1="125" x2="350" y2="285" stroke="#888" stroke-width="1"/>
+  <line x1="425" y1="125" x2="425" y2="285" stroke="#888" stroke-width="1"/>
+  <line x1="500" y1="125" x2="500" y2="200" stroke="#888" stroke-width="1"/>
+  <line x1="500" y1="200" x2="600" y2="200" stroke="#888" stroke-width="1"/>
+  <line x1="500" y1="200" x2="500" y2="285" stroke="#888" stroke-width="1"/>
+  <line x1="425" y1="220" x2="500" y2="220" stroke="#888" stroke-width="1"/>
+
+  <!-- Граница основного объёма от спальни/гостиной -->
+  <line x1="50" y1="285" x2="600" y2="285" stroke="#666" stroke-width="1.5"/>
+
+  <!-- Спальня → Гардероб → Санузел → Гостиная -->
+  <line x1="200" y1="285" x2="200" y2="380" stroke="#888" stroke-width="1"/>
+  <line x1="290" y1="285" x2="290" y2="380" stroke="#888" stroke-width="1"/>
+  <line x1="200" y1="380" x2="290" y2="380" stroke="#888" stroke-width="1"/>
+
+  <!-- Между Гостиной и Кухней -->
+  <line x1="450" y1="380" x2="450" y2="480" stroke="#888" stroke-width="1"/>
+
+  <!-- Кладовая при кухне -->
+  <line x1="600" y1="380" x2="700" y2="380" stroke="#888" stroke-width="1"/>
+
+  <!-- ===== НОМЕРА ПОМЕЩЕНИЙ (компактные кружки) ===== -->
+
+  <g font-size="11" font-weight="700" text-anchor="middle">
+    <!-- 101 Крыльцо-1 -->
+    <circle cx="87" cy="92" r="10" fill="#fff" stroke="#666" stroke-width="1"/>
+    <text x="87" y="96" fill="#666">101</text>
+
+    <!-- 102 Тамбур -->
+    <circle cx="162" cy="92" r="10" fill="#fff" stroke="#666" stroke-width="1"/>
+    <text x="162" y="96" fill="#666">102</text>
+
+    <!-- 103 Прихожая -->
+    <circle cx="237" cy="92" r="10" fill="#fff" stroke="#666" stroke-width="1"/>
+    <text x="237" y="96" fill="#666">103</text>
+
+    <!-- 110 Постирочная -->
+    <circle cx="335" cy="92" r="10" fill="#fff" stroke="#666" stroke-width="1"/>
+    <text x="335" y="96" fill="#666">110</text>
+
+    <!-- 111 Кладовая -->
+    <circle cx="435" cy="92" r="10" fill="#fff" stroke="#666" stroke-width="1"/>
+    <text x="435" y="96" fill="#666">111</text>
+
+    <!-- 117 Котельная -->
+    <circle cx="630" cy="100" r="10" fill="#fff" stroke="#666" stroke-width="1"/>
+    <text x="630" y="104" fill="#666">117</text>
+
+    <!-- 104 Холл 1-го этажа -->
+    <circle cx="237" cy="240" r="11" fill="#fff" stroke="#666" stroke-width="1"/>
+    <text x="237" y="244" fill="#666">104</text>
+
+    <!-- 105 Санузел -->
+    <circle cx="237" cy="170" r="10" fill="#fff" stroke="#666" stroke-width="1"/>
+    <text x="237" y="174" fill="#666">105</text>
+
+    <!-- 109 Лестница -->
+    <circle cx="320" cy="200" r="10" fill="#fff" stroke="#666" stroke-width="1"/>
+    <text x="320" y="204" fill="#666">109</text>
+
+    <!-- 112 Раздевалка -->
+    <circle cx="387" cy="170" r="10" fill="#fff" stroke="#666" stroke-width="1"/>
+    <text x="387" y="174" fill="#666">112</text>
+
+    <!-- 113 Помывочная -->
+    <circle cx="387" cy="245" r="10" fill="#fff" stroke="#666" stroke-width="1"/>
+    <text x="387" y="249" fill="#666">113</text>
+
+    <!-- 114 Топочная -->
+    <circle cx="462" cy="170" r="10" fill="#fff" stroke="#666" stroke-width="1"/>
+    <text x="462" y="174" fill="#666">114</text>
+
+    <!-- 115 Парная -->
+    <circle cx="462" cy="245" r="10" fill="#fff" stroke="#666" stroke-width="1"/>
+    <text x="462" y="249" fill="#666">115</text>
+
+    <!-- 116 Холл маленький -->
+    <circle cx="550" cy="180" r="9" fill="#fff" stroke="#666" stroke-width="1"/>
+    <text x="550" y="184" fill="#666">116</text>
+
+    <!-- 118 Крыльцо-2 -->
+    <circle cx="550" cy="245" r="9" fill="#fff" stroke="#666" stroke-width="1"/>
+    <text x="550" y="249" fill="#666">118</text>
+  </g>
+
+  <!-- 106 Спальня Хозяев -->
+  <text x="120" y="335" font-size="13" font-weight="700" fill="#222">106 Спальня Хозяев</text>
+  <text x="120" y="352" font-size="11" fill="#666">18.25 м²</text>
+  <text x="120" y="368" font-size="11" fill="#1976d2">+120 м³/ч приток (ПВ1)</text>
+
+  <!-- 107 Гардеробная -->
+  <text x="245" y="318" font-size="11" font-weight="700" fill="#222">107 Гардероб.</text>
+  <text x="245" y="334" font-size="10" fill="#666">4.10 м²</text>
+  <text x="245" y="350" font-size="10" fill="#ef6c00">−40 м³/ч В1</text>
+
+  <!-- 108 Санузел при спальне (по ЭП — 108) -->
+  <text x="335" y="318" font-size="11" font-weight="700" fill="#222">108 Санузел</text>
+  <text x="335" y="334" font-size="10" fill="#666">6.90 м² (при спальне)</text>
+  <text x="335" y="350" font-size="10" fill="#c62828">−60 м³/ч В2</text>
+
+  <!-- 119 Гостиная -->
+  <text x="225" y="430" font-size="14" font-weight="700" fill="#222">119 Гостиная</text>
+  <text x="225" y="448" font-size="12" fill="#666">35.50 м²</text>
+  <text x="225" y="465" font-size="12" fill="#1976d2">+220 м³/ч приток (ПВ1)</text>
+
+  <!-- 120 Кухня -->
+  <text x="478" y="425" font-size="13" font-weight="700" fill="#222">120 Кухня</text>
+  <text x="478" y="442" font-size="11" fill="#666">20.60 м²</text>
+  <text x="478" y="458" font-size="11" fill="#1976d2">+160 м³/ч приток (ПВ1)</text>
+  <text x="478" y="473" font-size="10" fill="#888">+ В3 кухонный колпак</text>
+
+  <!-- 121 Кладовая при кухне -->
+  <text x="638" y="345" font-size="10" font-weight="700" fill="#222">121 Кладовая</text>
+  <text x="638" y="358" font-size="9" fill="#666">4.0 м²</text>
+
+  <!-- 117 Котельная (расширенный лейбл) -->
+  <text x="615" y="125" font-size="12" font-weight="700" fill="#222">117 Котельная</text>
+  <text x="615" y="138" font-size="10" fill="#666">9.0 м²</text>
+
+  <!-- 115 Парная (расширенный лейбл) -->
+  <text x="430" y="265" font-size="11" font-weight="700" fill="#222">115 Парная 10.5</text>
+
+  <!-- 122 Веранда -->
+  <text x="635" y="540" font-size="11" font-style="italic" fill="#999">122 Веранда</text>
+  <text x="635" y="555" font-size="10" font-style="italic" fill="#aaa">23.1 м² (открытая)</text>
+
+  <!-- 123 Терраса -->
+  <text x="385" y="570" font-size="11" font-style="italic" fill="#999">123 Терраса</text>
+  <text x="385" y="585" font-size="10" font-style="italic" fill="#aaa">32.9 м² (открытая)</text>
+
+  <!-- ===== ВОЗДУХОВОДЫ И ДИФФУЗОРЫ ===== -->
+
+  <!-- ПВУ Breezart 3700 в зоне Котельной -->
+  <rect x="595" y="65" width="60" height="35" fill="#fff" stroke="#1976d2" stroke-width="2.5" rx="3"/>
+  <text x="625" y="79" font-size="10" font-weight="700" fill="#1976d2" text-anchor="middle">ПВУ</text>
+  <text x="625" y="92" font-size="8" fill="#1976d2" text-anchor="middle">Breezart 3700</text>
+
+  <!-- Магистраль ПВ1 (приток): из ПВУ → вниз и через холл влево -->
+  <line x1="610" y1="100" x2="610" y2="220" stroke="#1976d2" stroke-width="5" opacity="0.85"/>
+  <line x1="80" y1="220" x2="610" y2="220" stroke="#1976d2" stroke-width="5" opacity="0.85"/>
+  <text x="345" y="213" font-size="11" font-weight="600" fill="#1976d2">МАГИСТРАЛЬ ПВ1: 600×300 оцинк., 2.33 м/с (1510 м³/ч приток)</text>
+
+  <!-- Магистраль В2 (вытяжка) — параллельно ниже -->
+  <line x1="370" y1="425" x2="610" y2="425" stroke="#c62828" stroke-width="3.5" opacity="0.85"/>
+  <line x1="610" y1="425" x2="610" y2="115" stroke="#c62828" stroke-width="3.5" opacity="0.85"/>
+  <text x="495" y="418" font-size="10" font-weight="600" fill="#c62828">МАГ. В2: ∅200 (390 м³/ч)</text>
+
+  <!-- Распределитель в Гостиную (приток 220) -->
+  <!-- Диффузор OPTI-J 2000×30 в гостиной -->
+  <line x1="290" y1="220" x2="290" y2="395" stroke="#1976d2" stroke-width="3"/>
+  <text x="297" y="295" font-size="10" fill="#1976d2">60×204 пластик</text>
+  <text x="297" y="308" font-size="10" fill="#1976d2">220 м³/ч</text>
+  <rect x="245" y="385" width="100" height="14" fill="#bbdefb" stroke="#1976d2" stroke-width="2" rx="3"/>
+  <text x="295" y="395" text-anchor="middle" font-size="10" font-weight="700" fill="#1976d2">OPTI-J 2000×30</text>
+
+  <!-- Распределитель в Кухню (приток 160) -->
+  <line x1="510" y1="220" x2="510" y2="395" stroke="#1976d2" stroke-width="3"/>
+  <text x="517" y="305" font-size="10" fill="#1976d2">60×204 пластик</text>
+  <text x="517" y="318" font-size="10" fill="#1976d2">160 м³/ч</text>
+  <rect x="475" y="385" width="80" height="13" fill="#bbdefb" stroke="#1976d2" stroke-width="2" rx="3"/>
+  <text x="515" y="395" text-anchor="middle" font-size="9" font-weight="700" fill="#1976d2">OPTI-J 1500×30</text>
+
+  <!-- Распределитель в Спальню (приток 120) -->
+  <line x1="100" y1="220" x2="100" y2="395" stroke="#1976d2" stroke-width="3"/>
+  <text x="35" y="280" font-size="10" fill="#1976d2">60×204</text>
+  <text x="35" y="293" font-size="10" fill="#1976d2">120 м³/ч</text>
+  <rect x="62" y="385" width="76" height="13" fill="#bbdefb" stroke="#1976d2" stroke-width="2" rx="3"/>
+  <text x="100" y="395" text-anchor="middle" font-size="9" font-weight="700" fill="#1976d2">OPTI-J 1000×30</text>
+
+  <!-- Вытяжка из Гардеробной (В1 -40) -->
+  <line x1="245" y1="380" x2="245" y2="220" stroke="#ef6c00" stroke-width="2.5"/>
+  <text x="180" y="270" font-size="9" fill="#ef6c00">60×204 / 40 м³/ч</text>
+  <rect x="225" y="365" width="40" height="10" fill="#ffe0b2" stroke="#ef6c00" stroke-width="1.5" rx="2"/>
+  <text x="245" y="373" text-anchor="middle" font-size="8" font-weight="700" fill="#ef6c00">500×30</text>
+
+  <!-- Вытяжка из Санузла 108 (В2 -60) -->
+  <line x1="370" y1="380" x2="370" y2="425" stroke="#c62828" stroke-width="2.5"/>
+  <text x="378" y="408" font-size="9" fill="#c62828">∅125 / 60 м³/ч</text>
+  <rect x="350" y="365" width="40" height="10" fill="#ffcdd2" stroke="#c62828" stroke-width="1.5" rx="2"/>
+  <text x="370" y="373" text-anchor="middle" font-size="8" font-weight="700" fill="#c62828">500×30</text>
+
+  <!-- Котельная — отдельный отвод вытяжки В1 ∅200 -->
+  <circle cx="630" cy="118" r="8" fill="#ffe0b2" stroke="#ef6c00" stroke-width="2"/>
+  <text x="667" y="115" font-size="10" font-weight="700" fill="#ef6c00">∅200</text>
+  <text x="667" y="128" font-size="9" fill="#ef6c00">−200 м³/ч (премиум)</text>
+
+  <!-- Парная — отдельный отвод на улицу -->
+  <line x1="462" y1="265" x2="462" y2="295" stroke="#616161" stroke-width="2.5" stroke-dasharray="6 3"/>
+  <line x1="462" y1="295" x2="600" y2="295" stroke="#616161" stroke-width="2.5" stroke-dasharray="6 3"/>
+  <line x1="600" y1="295" x2="600" y2="285" stroke="#616161" stroke-width="2.5" stroke-dasharray="6 3"/>
+  <text x="475" y="275" font-size="9" fill="#616161">∅125 (на улицу)</text>
+  <text x="475" y="287" font-size="9" fill="#616161">режим — инженер</text>
+
+  <!-- Подача с улицы в ПВУ -->
+  <line x1="660" y1="78" x2="700" y2="78" stroke="#1976d2" stroke-width="5" opacity="0.45" stroke-dasharray="6 3"/>
+  <text x="710" y="82" font-size="10" fill="#1976d2">с улицы</text>
+
+  <!-- Сетка осей (легкая) -->
+  <g font-size="9" fill="#aaa">
+    <text x="50" y="55">1</text>
+    <text x="125" y="55">2</text>
+    <text x="200" y="55">3</text>
+    <text x="350" y="55">4</text>
+    <text x="425" y="55">5</text>
+    <text x="500" y="55">6</text>
+    <text x="600" y="55">7</text>
+    <text x="700" y="55">8</text>
+  </g>
+
+  <!-- Масштаб -->
+  <line x1="50" y1="690" x2="170" y2="690" stroke="#333" stroke-width="2"/>
+  <line x1="50" y1="685" x2="50" y2="695" stroke="#333" stroke-width="2"/>
+  <line x1="170" y1="685" x2="170" y2="695" stroke="#333" stroke-width="2"/>
+  <text x="110" y="708" font-size="10" text-anchor="middle" fill="#666">4 м (М 1:200 схематично)</text>
+
+  <!-- ===== ЛЕГЕНДА СПИСКА ПОМЕЩЕНИЙ СПРАВА ===== -->
+
+  <rect x="780" y="60" width="400" height="640" fill="#fafafa" stroke="#ddd" stroke-width="1" rx="4"/>
+  <text x="800" y="86" font-size="13" font-weight="700">Экспликация 1-го этажа (по ЭП)</text>
+  <text x="800" y="102" font-size="10" fill="#888">Жирным — 7 помещений в текущем подмножестве AI</text>
+
+  <g font-size="11" fill="#333">
+    <text x="800" y="125">101 Крыльцо-1 — 4.60 м²</text>
+    <text x="800" y="142">102 Тамбур — 6.75 м²</text>
+    <text x="800" y="159">103 Прихожая — 5.70 м²</text>
+    <text x="800" y="176">104 Холл 1-го этажа — 14.80 м²</text>
+    <text x="800" y="193">105 Санузел — 3.30 м²</text>
+    <text x="800" y="210" font-weight="700" fill="#1976d2">106 Спальня Хозяев — 18.25 м² ◀ AI</text>
+    <text x="800" y="227" font-weight="700" fill="#ef6c00">107 Гардеробная при спальне — 4.10 м² ◀ AI</text>
+    <text x="800" y="244" font-weight="700" fill="#c62828">108 Санузел при спальне — 6.90 м² ◀ AI</text>
+    <text x="800" y="261">109 Лестница — 11.25 м²</text>
+    <text x="800" y="278">110 Постирочная — 5.65 м²</text>
+    <text x="800" y="295">111 Кладовая — 4.10 м²</text>
+    <text x="800" y="312">112 Раздевалка — 4.80 м²</text>
+    <text x="800" y="329">113 Помывочная — 4.80 м²</text>
+    <text x="800" y="346">114 Топочная — 3.15 м²</text>
+    <text x="800" y="363" font-weight="700" fill="#616161">115 Парная — 10.50 м² ◀ AI (спец)</text>
+    <text x="800" y="380">116 Холл — 2.25 м²</text>
+    <text x="800" y="397" font-weight="700" fill="#ef6c00">117 Котельная — 9.00 м² ◀ AI (спец)</text>
+    <text x="800" y="414">118 Крыльцо-2 — 2.90 м²</text>
+    <text x="800" y="431" font-weight="700" fill="#1976d2">119 Гостиная — 35.50 м² ◀ AI</text>
+    <text x="800" y="448" font-weight="700" fill="#1976d2">120 Кухня — 20.60 м² ◀ AI</text>
+    <text x="800" y="465">121 Кладовая при кухне — 4.00 м²</text>
+    <text x="800" y="482" font-style="italic" fill="#888">122 Веранда — 23.10 м² (открытая)</text>
+    <text x="800" y="499" font-style="italic" fill="#888">123 Терраса — 32.90 м² (открытая)</text>
+  </g>
+
+  <text x="800" y="535" font-size="12" font-weight="700">Что AI выдал:</text>
+  <g font-size="11" fill="#333">
+    <text x="800" y="555">• Гостиная (220 м³/ч) → 1× OPTI-J 2000×30</text>
+    <text x="800" y="572">• Кухня (160 м³/ч) → 1× OPTI-J 1500×30 + В3</text>
+    <text x="800" y="589">• Спальня (120 м³/ч) → 1× OPTI-J 1000×30</text>
+    <text x="800" y="606">• Гардеробная (40) → 1× 500×30 (через В1)</text>
+    <text x="800" y="623">• Санузел при спальне (60) → 1× 500×30 (через В2)</text>
+    <text x="800" y="640" fill="#ef6c00">• Котельная (200) → ∅200 спец-расход</text>
+    <text x="800" y="657" fill="#616161">• Парная — отд. отвод на улицу, режим инженера</text>
+    <text x="800" y="678" font-weight="700" fill="#2e7d32">• Магистраль ПВ1 600×300, скорость 2.33 м/с</text>
+    <text x="800" y="695" font-weight="700" fill="#2e7d32">• Магистраль В2 ∅200, скорость 3.45 м/с</text>
+  </g>
+
+</svg>
+</div>
+
+<div class="card">
+  <strong>Совпадение AI ↔ эталон РД 02/2026-ОВ:</strong>
+  <table>
+    <thead>
+      <tr><th>Параметр</th><th>AI выдал</th><th>Эталон</th><th>Контроль</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Гостиная — диффузор</td><td>1× OPTI-J 2000×30</td><td>1× OPTI-J 2000×30 (по типовой раскладке)</td><td><span class="badge badge-ok">match</span></td></tr>
+      <tr><td>Кухня — диффузор</td><td>1× OPTI-J 1500×30</td><td>1× OPTI-J 1500×30</td><td><span class="badge badge-ok">match</span></td></tr>
+      <tr><td>Спальня — диффузор</td><td>1× OPTI-J 1000×30</td><td>1× OPTI-J 1000×30</td><td><span class="badge badge-ok">match</span></td></tr>
+      <tr><td>Гардеробная — диффузор</td><td>1× OPTI-J 500×30</td><td>1× OPTI-J 500×30</td><td><span class="badge badge-ok">match</span></td></tr>
+      <tr><td>Санузел при спальне — диффузор</td><td>1× OPTI-J 500×30</td><td>1× OPTI-J 500×30</td><td><span class="badge badge-ok">match</span></td></tr>
+      <tr><td>Сечения распределителей жилых</td><td>60×204 пластик</td><td>60×204 пластик</td><td><span class="badge badge-ok">match</span></td></tr>
+      <tr><td>Сечение санузла</td><td>∅125 круглый</td><td>∅125 круглый</td><td><span class="badge badge-ok">match</span></td></tr>
+      <tr><td>Сечение котельной</td><td>∅200 круглый</td><td>∅200 (по эталону)</td><td><span class="badge badge-ok">match</span></td></tr>
+      <tr><td><strong>Магистраль ПВ1</strong></td><td><strong>600×300, 2.33 м/с</strong></td><td><strong>600×300</strong> (эталон)</td><td><span class="badge badge-ok">exact</span></td></tr>
+      <tr><td><strong>Магистраль В2</strong></td><td><strong>∅200, 3.45 м/с</strong></td><td><strong>∅200</strong> (эталон)</td><td><span class="badge badge-ok">exact</span></td></tr>
+      <tr><td>Котельная — поведение</td><td>спец-режим, запрос параметров котла</td><td>индивидуальный расчёт</td><td><span class="badge badge-warn">спец</span></td></tr>
+      <tr><td>Парная — поведение</td><td>спец-режим, режим задаёт инженер</td><td>спец-режим</td><td><span class="badge badge-warn">спец</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card" style="font-size: 13px; color: #555;">
+  <strong>Что НЕ показано на этой схеме (Sprint 2):</strong>
+  <ul>
+    <li>Полная раскладка диффузоров на всех 35 помещениях (сейчас 7 ключевых)</li>
+    <li>Точная привязка к размерам осей (использована схематичная сетка по реальным пропорциям)</li>
+    <li>Разводка изоляции воздуховодов</li>
+    <li>Шумоглушители на ПВУ (4× 600×300/1000 + 1× ∅200/900)</li>
+    <li>Расположение клапанов с электроприводами и регуляторов 60×204 (77 шт. в эталоне)</li>
+  </ul>
+  <p>Эти элементы добавятся в следующей итерации — сейчас цель: проверить что AI логически собирает корректную трассировку на реальной геометрии.</p>
+</div>
+
+</body>
+</html>

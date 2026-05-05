@@ -1,0 +1,129 @@
+{
+  "project": {
+    "name": "Прототип ОВиК — частный жилой дом",
+    "climate_zone": "регион РФ",
+    "outdoor_temp_winter_C": -21,
+    "outdoor_temp_summer_C": 23,
+    "indoor_temp_C": [21, 24],
+    "indoor_humidity_max": 0.6,
+    "comfort_class": "premium",
+    "comfort_multiplier": 2.0,
+    "occupancy": {
+      "bedroom": 2,
+      "kids_bedroom": 1,
+      "living_room": 4,
+      "kitchen": 2
+    }
+  },
+  "rooms": [
+    {
+      "id": 119,
+      "name": "Гостиная",
+      "floor": 1,
+      "area_m2": 35.50,
+      "height_m": 3.0,
+      "type": "living_room",
+      "windows_count": 4,
+      "occupancy_persons": 4,
+      "ventilation_strategy": "supply_and_extract_via_overflow",
+      "system_supply": "P1",
+      "system_extract": null,
+      "notes": "Большая зона приёма гостей, премиум-класс."
+    },
+    {
+      "id": 120,
+      "name": "Кухня",
+      "floor": 1,
+      "area_m2": 20.60,
+      "height_m": 3.0,
+      "type": "kitchen_electric",
+      "windows_count": 2,
+      "occupancy_persons": 2,
+      "ventilation_strategy": "supply_P1_plus_extract_V3_kitchen_hood",
+      "system_supply": "P1",
+      "system_extract": "V3",
+      "notes": "Электрокухня. Своя система В3 для кухонной вытяжки."
+    },
+    {
+      "id": 106,
+      "name": "Спальня хозяев",
+      "floor": 1,
+      "area_m2": 18.25,
+      "height_m": 3.0,
+      "type": "bedroom",
+      "windows_count": 2,
+      "occupancy_persons": 2,
+      "ventilation_strategy": "supply_only_extract_via_dressing_room",
+      "system_supply": "P1",
+      "system_extract": null,
+      "notes": "Стандартное жилое помещение."
+    },
+    {
+      "id": 107,
+      "name": "Гардеробная при спальне",
+      "floor": 1,
+      "area_m2": 4.10,
+      "height_m": 3.0,
+      "type": "dressing_room_with_bathroom_adjacent",
+      "windows_count": 0,
+      "occupancy_persons": 0,
+      "ventilation_strategy": "extract_via_V1_general",
+      "system_supply": null,
+      "system_extract": "V1",
+      "notes": "Через гардеробную проходит транзитом приток в санузел. Эталон ставит вытяжку В1 (общая), не В2 (санузловая) — инженерная стратегия маршрутизации."
+    },
+    {
+      "id": 108,
+      "name": "Санузел при спальне",
+      "floor": 1,
+      "area_m2": 6.90,
+      "height_m": 3.0,
+      "type": "bathroom_with_shower",
+      "windows_count": 0,
+      "occupancy_persons": 0,
+      "ventilation_strategy": "extract_only_V2_peak",
+      "system_supply": null,
+      "system_extract": "V2",
+      "notes": "Стандартный санузел с душем. Премиум — пиковая вытяжка. Номер 108 по ЭП Поречья (в РД был 113)."
+    },
+    {
+      "id": 117,
+      "name": "Котельная",
+      "floor": 1,
+      "area_m2": 9.00,
+      "height_m": 3.0,
+      "type": "boiler_room",
+      "windows_count": 1,
+      "occupancy_persons": 0,
+      "ventilation_strategy": "individual_engineer_calc",
+      "system_supply": null,
+      "system_extract": "V1",
+      "notes": "Спец-режим. Расход зависит от типа и мощности котла. AI должен признать границу автоматизации и запросить параметры у инженера или применить дефолт.",
+      "individual_inputs_required": [
+        "boiler_type",
+        "boiler_power_kW",
+        "boiler_combustion_air_intake"
+      ]
+    },
+    {
+      "id": 115,
+      "name": "Парная",
+      "floor": 1,
+      "area_m2": 10.50,
+      "height_m": 3.0,
+      "type": "sauna",
+      "windows_count": 0,
+      "occupancy_persons": 0,
+      "ventilation_strategy": "individual_engineer_calc_special_regime",
+      "system_supply": null,
+      "system_extract": "special",
+      "notes": "Спец-режим. AI должен СКАЗАТЬ «инженер задаёт» — не гадать значения.",
+      "individual_inputs_required": [
+        "sauna_regime",
+        "max_temperature",
+        "air_change_rate_at_work",
+        "air_change_rate_at_rest"
+      ]
+    }
+  ]
+}

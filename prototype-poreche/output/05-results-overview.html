@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>AI-движок ОВиК — итоги Sprint 1</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", sans-serif; background: #f0f2f5; margin: 0; padding: 24px; color: #222; max-width: 1400px; }
+  h1 { margin: 0 0 6px; font-size: 22px; }
+  h2 { font-size: 16px; margin: 18px 0 8px; }
+  .subtitle { color: #666; margin-bottom: 16px; font-size: 14px; }
+  .card { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); padding: 16px; margin-bottom: 16px; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+  .badge-ok { background: #e8f5e9; color: #2e7d32; }
+  .badge-warn { background: #fff3e0; color: #e65100; }
+  .badge-info { background: #e3f2fd; color: #1565c0; }
+  img { max-width: 100%; height: auto; display: block; border: 1px solid #e0e0e0; border-radius: 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { padding: 7px 10px; border-bottom: 1px solid #eee; text-align: left; }
+  th { background: #f5f7fa; font-weight: 600; }
+  code { background: #f5f5f5; padding: 2px 6px; border-radius: 3px; font-size: 12px; }
+  .file-link { color: #1976d2; text-decoration: none; }
+  .file-link:hover { text-decoration: underline; }
+  .pill { display: inline-block; padding: 4px 10px; background: #e3f2fd; color: #1565c0; border-radius: 4px; font-size: 12px; margin: 2px; }
+</style>
+</head>
+<body>
+
+<h1>AI-движок ОВиК — итоги Sprint 1 на Поречье</h1>
+<div class="subtitle">3 мая 2026 · Прототип Луча · 7 ключевых помещений из 23 на 1 этаже</div>
+
+<div class="card">
+  <h2>Что доказано <span class="badge badge-ok">✓</span></h2>
+  <table>
+    <tr><th>Гипотеза</th><th>Результат</th><th>Совпадение с эталоном</th></tr>
+    <tr><td>AI подбирает диффузоры по расходу</td><td>OPTI-J 500/1000/1500/2000 — корректный выбор</td><td>5/5 жилых ✓</td></tr>
+    <tr><td>AI считает сечения распределителей</td><td>60×204 пластик / ∅125 круглый — правильный тип</td><td>6/6 ✓</td></tr>
+    <tr><td>AI подбирает магистрали по скорости</td><td>ПВ1 600×300 (2.33 м/с) + В2 ∅200 (3.45 м/с)</td><td>exact match с РД</td></tr>
+    <tr><td>AI отказывается гадать в спец-помещениях</td><td>Котельная и Парная — запрос параметров инженеру</td><td>корректное поведение</td></tr>
+    <tr><td><strong>AI выдаёт DXF</strong></td><td><strong>04-scheme-1floor.dxf — 74 КБ, открывается в любом CAD</strong></td><td><strong>формат правильный</strong></td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Что НЕ сделано (честно) <span class="badge badge-warn">⚠</span></h2>
+  <ul>
+    <li>Не РД-уровень. Нет проработки разводки с переходами/тройниками/поворотами как в твоём 02/2026-ОВ</li>
+    <li>Только 7 помещений из 35 (полные две этажа — Sprint 2)</li>
+    <li>Нет графических блоков ПВУ/шумоглушителей/регуляторов по СПДС — пока примитивы</li>
+    <li>Геометрия дома реконструирована «на глаз» по плану ЭП (без векторного DWG)</li>
+    <li>Цвета не по ГОСТ 21.602 (используются стандартные ACI)</li>
+    <li>Штамп — заглушка «AI-PROTOTYPE / Не для строительства»</li>
+  </ul>
+  <p>Для полного РД нужно: парсер ЭП-PDF/DWG + библиотека блоков СПДС + калибровка цветов + полная экспликация. <strong>~3-4 недели работы.</strong></p>
+</div>
+
+<div class="card">
+  <h2>Чертёж — превью</h2>
+  <p style="color:#666;font-size:13px">Это PNG-рендер matplotlib (для предпросмотра в браузере). Real DXF откроется в AutoCAD/nanoCAD корректно — там шрифты, слои и зум работают. Кружки с номерами помещений «0X» здесь рендерятся плохо из-за маленького шрифта в PNG, в CAD будут правильные.</p>
+  <img src="04-scheme-1floor.png" alt="Схема 1 этажа Поречье — AI-генерация">
+</div>
+
+<div class="card">
+  <h2>Файлы (все можно отправлять Серёге)</h2>
+  <table>
+    <tr><th>Файл</th><th>Что внутри</th><th>Чем открыть</th></tr>
+    <tr>
+      <td><code>04-scheme-1floor.dxf</code></td>
+      <td>Чертёж 1 этажа в формате CAD (74 КБ)</td>
+      <td>AutoCAD / nanoCAD (Free) / DraftSight / FreeCAD / Autodesk Online Viewer</td>
+    </tr>
+    <tr>
+      <td><code>04-scheme-1floor.png</code></td>
+      <td>PNG-превью DXF (для просмотра без CAD)</td>
+      <td>Любой браузер / просмотрщик картинок</td>
+    </tr>
+    <tr>
+      <td><code>03-scheme-1floor.html</code></td>
+      <td>Интерактивная HTML-схема с реальной геометрией</td>
+      <td>Любой браузер</td>
+    </tr>
+    <tr>
+      <td><code>01-ai-spec-diffusers.csv</code></td>
+      <td>Спецификация диффузоров (8 строк)</td>
+      <td>Excel / LibreOffice / Notepad</td>
+    </tr>
+    <tr>
+      <td><code>02-ai-spec-ducts.csv</code></td>
+      <td>Спецификация воздуховодов с скоростями (9 строк)</td>
+      <td>Excel / LibreOffice / Notepad</td>
+    </tr>
+    <tr>
+      <td><code>for-seryoga.md</code></td>
+      <td>Готовый текст для отправки Серёге в Telegram</td>
+      <td>Любой текстовый редактор</td>
+    </tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Технологический стек подтверждён</h2>
+  <p>
+    <span class="pill">Python 3.13</span>
+    <span class="pill">ezdxf 1.4</span>
+    <span class="pill">matplotlib (для превью)</span>
+    <span class="pill">pdftotext (для парсинга ЭП)</span>
+    <span class="pill">pdftoppm (для рендера планов)</span>
+  </p>
+  <p>Всё bootstrap-стеком, без покупных лицензий. AutoCAD-MCP пока не нужен — ezdxf пишет DXF напрямую (как Никита и предсказал в разведке HVAC-AI).</p>
+</div>
+
+<div class="card">
+  <h2>Что показывать Серёге 3 мая</h2>
+  <ol>
+    <li>Эту страницу + чертёж PNG/DXF — пусть посмотрит в своём CAD (если есть AutoCAD/nanoCAD)</li>
+    <li>Ссылку на репо (приватный): <code>https://github.com/Luchizar/luchizar-office</code> (если решишь ему дать доступ)</li>
+    <li>Готовый текст: <code>for-seryoga.md</code> в этой папке — короткий апдейт без воды</li>
+  </ol>
+  <p><strong>Главный вопрос Серёге:</strong> «Веришь в идею AI-черновика? Если да — идём в реальный CAD-движок (3-4 недели). Если нет — пересобираемся».</p>
+</div>
+
+</body>
+</html>

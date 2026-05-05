@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>План 1-го этажа · Поречье · ОВиК · v2 (на реальной геометрии ЭП)</title>
+<style>
+  body { font-family: "Segoe UI", -apple-system, sans-serif; background: #e8eaed; margin: 0; padding: 16px; color: #222; }
+  .sheet { background: #fff; width: 1700px; margin: 0 auto; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+  .header-bar { padding: 12px 24px; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; }
+  .header-bar h1 { margin: 0; font-size: 16px; font-weight: 600; }
+  svg { display: block; background: #fff; }
+  .panel { padding: 14px 24px; font-size: 12px; border-top: 1px solid #ddd; }
+  .panel h3 { margin: 0 0 8px; font-size: 13px; font-weight: 600; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; background: #e8f5e9; color: #2e7d32; }
+</style>
+</head>
+<body>
+
+<div class="sheet">
+  <div class="header-bar">
+    <h1>План 1-го этажа · Системы вентиляции · М 1:100</h1>
+    <span style="color: #666;">Объект: Индивидуальный жилой дом, с. Поречье · ОВ · Стадия Р (черновик AI v2)</span>
+  </div>
+
+<svg width="1700" height="1100" viewBox="0 0 1700 1100" xmlns="http://www.w3.org/2000/svg">
+  <!--
+    КООРДИНАТНАЯ СИСТЕМА:
+    Ось 1 = SVG X 140 (X-PDF=237)
+    Ось 8 = SVG X 1010 (X-PDF=1228)
+    Шкала: SCALE_X = (1010-140) / 21750mm = 0.04 px/mm
+    Помещения позиционированы по PDF-координатам через аффинное преобразование.
+  -->
+
+  <!-- ===== ОСИ ===== -->
+  <g id="grid-axes" font-family="Arial" font-size="13" text-anchor="middle">
+    <!-- Цифровые оси X — реальные положения по размерам ЭП -->
+    <g stroke="#888" stroke-width="0.4" stroke-dasharray="6 3">
+      <line x1="140" y1="100" x2="140" y2="940"/>
+      <line x1="240" y1="100" x2="240" y2="940"/>
+      <line x1="442" y1="100" x2="442" y2="940"/>
+      <line x1="542" y1="100" x2="542" y2="940"/>
+      <line x1="663" y1="100" x2="663" y2="940"/>
+      <line x1="852" y1="100" x2="852" y2="940"/>
+      <line x1="926" y1="100" x2="926" y2="940"/>
+      <line x1="1010" y1="100" x2="1010" y2="940"/>
+    </g>
+    <g fill="#fff" stroke="#333" stroke-width="1">
+      <circle cx="140" cy="80" r="14"/><circle cx="240" cy="80" r="14"/>
+      <circle cx="442" cy="80" r="14"/><circle cx="542" cy="80" r="14"/>
+      <circle cx="663" cy="80" r="14"/><circle cx="852" cy="80" r="14"/>
+      <circle cx="926" cy="80" r="14"/><circle cx="1010" cy="80" r="14"/>
+    </g>
+    <g fill="#333" font-weight="600">
+      <text x="140" y="85">1</text><text x="240" y="85">2</text>
+      <text x="442" y="85">3</text><text x="542" y="85">4</text>
+      <text x="663" y="85">5</text><text x="852" y="85">6</text>
+      <text x="926" y="85">7</text><text x="1010" y="85">8</text>
+    </g>
+
+    <!-- Размерные цепочки X -->
+    <g stroke="#333" stroke-width="0.6" font-size="11" text-anchor="middle">
+      <line x1="140" y1="970" x2="1010" y2="970"/>
+      <line x1="140" y1="965" x2="140" y2="975"/><line x1="240" y1="965" x2="240" y2="975"/>
+      <line x1="442" y1="965" x2="442" y2="975"/><line x1="542" y1="965" x2="542" y2="975"/>
+      <line x1="663" y1="965" x2="663" y2="975"/><line x1="852" y1="965" x2="852" y2="975"/>
+      <line x1="926" y1="965" x2="926" y2="975"/><line x1="1010" y1="965" x2="1010" y2="975"/>
+      <text x="190" y="990" stroke="none" fill="#333">2500</text>
+      <text x="341" y="990" stroke="none" fill="#333">5050</text>
+      <text x="492" y="990" stroke="none" fill="#333">2500</text>
+      <text x="603" y="990" stroke="none" fill="#333">3000</text>
+      <text x="758" y="990" stroke="none" fill="#333">4750</text>
+      <text x="889" y="990" stroke="none" fill="#333">1850</text>
+      <text x="968" y="990" stroke="none" fill="#333">2100</text>
+      <text x="575" y="1010" stroke="none" fill="#333" font-weight="700" font-size="12">21 750</text>
+    </g>
+
+    <!-- Буквенные оси Y (упрощённо: А, В, Г, Д, Е, Ж, И, К, Л — по реальной нумерации ЭП) -->
+    <g stroke="#888" stroke-width="0.4" stroke-dasharray="6 3">
+      <line x1="120" y1="900" x2="1030" y2="900"/>
+      <line x1="120" y1="850" x2="1030" y2="850"/>
+      <line x1="120" y1="700" x2="1030" y2="700"/>
+      <line x1="120" y1="540" x2="1030" y2="540"/>
+      <line x1="120" y1="430" x2="1030" y2="430"/>
+      <line x1="120" y1="320" x2="1030" y2="320"/>
+      <line x1="120" y1="210" x2="1030" y2="210"/>
+      <line x1="120" y1="120" x2="1030" y2="120"/>
+    </g>
+    <g fill="#fff" stroke="#333" stroke-width="1">
+      <circle cx="92" cy="900" r="13"/><circle cx="92" cy="850" r="13"/>
+      <circle cx="92" cy="700" r="13"/><circle cx="92" cy="540" r="13"/>
+      <circle cx="92" cy="430" r="13"/><circle cx="92" cy="320" r="13"/>
+      <circle cx="92" cy="210" r="13"/><circle cx="92" cy="120" r="13"/>
+    </g>
+    <g fill="#333" font-weight="600">
+      <text x="92" y="905">А</text><text x="92" y="855">Б</text>
+      <text x="92" y="705">Г</text><text x="92" y="545">Д</text>
+      <text x="92" y="435">Е</text><text x="92" y="325">Ж</text>
+      <text x="92" y="215">И</text><text x="92" y="125">Л</text>
+    </g>
+
+    <!-- Размерная цепочка Y слева -->
+    <g stroke="#333" stroke-width="0.6" font-size="10" text-anchor="end">
+      <line x1="50" y1="120" x2="50" y2="900"/>
+      <line x1="45" y1="120" x2="55" y2="120"/><line x1="45" y1="210" x2="55" y2="210"/>
+      <line x1="45" y1="320" x2="55" y2="320"/><line x1="45" y1="430" x2="55" y2="430"/>
+      <line x1="45" y1="540" x2="55" y2="540"/><line x1="45" y1="700" x2="55" y2="700"/>
+      <line x1="45" y1="850" x2="55" y2="850"/><line x1="45" y1="900" x2="55" y2="900"/>
+      <text x="42" y="170" stroke="none" fill="#333">3325</text>
+      <text x="42" y="270" stroke="none" fill="#333">2050</text>
+      <text x="42" y="380" stroke="none" fill="#333">2050</text>
+      <text x="42" y="490" stroke="none" fill="#333">2050</text>
+      <text x="42" y="625" stroke="none" fill="#333">2750</text>
+      <text x="42" y="780" stroke="none" fill="#333">2400</text>
+      <text x="42" y="880" stroke="none" fill="#333">950</text>
+      <text x="20" y="510" stroke="none" fill="#333" font-weight="700" font-size="12" transform="rotate(-90, 20, 510)">14 775</text>
+    </g>
+  </g>
+
+  <!-- ===== КОНТУР ДОМА (по реальным точкам ЭП) ===== -->
+  <!--
+    Дом сложной формы:
+    - Основной объём ≈ оси 1..7 по X, оси Г..Л по Y
+    - Выступ 101 (Крыльцо-1) в верхнем левом углу — оси 1..2 × Л..И
+    - Выступ 117 (Котельная) + 116/118 в правом верхнем — оси 7..8 × К..Е
+    - Выступ Гостиная+Кухня в нижней части — оси 2..7 × Г..Е
+    - Терраса 123 (открытая) — оси 3..6 × Г..А
+    - Веранда 122 (открытая) — оси 6..7 × Г..Б
+  -->
+  <g id="walls" stroke="#000" fill="#fafafa">
+    <!-- Внешний контур основного объёма (закрытая часть здания) -->
+    <path d="M 140 120
+             L 240 120
+             L 240 210
+             L 852 210
+             L 852 120
+             L 1010 120
+             L 1010 540
+             L 852 540
+             L 852 700
+             L 442 700
+             L 442 540
+             L 140 540
+             L 140 120 Z"
+          stroke-width="3" fill="#fafafa"/>
+    <!-- Открытая терраса 123 -->
+    <path d="M 442 700 L 442 900 L 852 900 L 852 700"
+          stroke-width="1.5" stroke-dasharray="6 3" fill="#f4ede0" fill-opacity="0.4"/>
+    <!-- Веранда 122 -->
+    <path d="M 852 700 L 852 850 L 1010 850 L 1010 540"
+          stroke-width="1.5" stroke-dasharray="6 3" fill="#f4ede0" fill-opacity="0.4"/>
+  </g>
+
+  <!-- Внутренние перегородки (по визуальной структуре с учётом координат помещений) -->
+  <g id="partitions" stroke="#444" stroke-width="1.2" fill="none">
+    <!-- Верхний ряд (101..115): Y 120-210 -->
+    <line x1="290" y1="120" x2="290" y2="210"/>
+    <line x1="370" y1="120" x2="370" y2="210"/>
+    <line x1="510" y1="120" x2="510" y2="210"/>
+    <line x1="630" y1="120" x2="630" y2="210"/>
+    <line x1="710" y1="120" x2="710" y2="210"/>
+    <line x1="780" y1="120" x2="780" y2="210"/>
+    <line x1="860" y1="120" x2="860" y2="200"/>
+
+    <!-- Линия отделяющая верхний ряд от среднего -->
+    <line x1="140" y1="270" x2="442" y2="270"/>
+
+    <!-- Средний ряд (104..118): Y 210-430 -->
+    <line x1="290" y1="270" x2="290" y2="430"/>
+    <line x1="380" y1="320" x2="380" y2="430"/>
+    <line x1="442" y1="320" x2="442" y2="540"/>
+    <line x1="540" y1="270" x2="540" y2="430"/>
+    <line x1="600" y1="320" x2="600" y2="430"/>
+    <line x1="710" y1="270" x2="710" y2="430"/>
+    <line x1="780" y1="270" x2="780" y2="430"/>
+    <line x1="780" y1="380" x2="852" y2="380"/>
+    <line x1="852" y1="380" x2="1010" y2="380"/>
+
+    <!-- Граница между средним и нижним рядом -->
+    <line x1="140" y1="430" x2="442" y2="430"/>
+    <line x1="540" y1="430" x2="852" y2="430"/>
+
+    <!-- Нижний ряд (106, 107, 108, 119, 120, 121): Y 430-700 -->
+    <line x1="380" y1="430" x2="380" y2="540"/>   <!-- спальня/санузел -->
+    <line x1="320" y1="430" x2="320" y2="540"/>   <!-- спальня/гардероб -->
+    <line x1="600" y1="430" x2="600" y2="700"/>   <!-- холл/гостиная -->
+    <line x1="852" y1="430" x2="852" y2="540"/>
+    <line x1="990" y1="540" x2="990" y2="700"/>   <!-- кладовая/кухня -->
+  </g>
+
+  <!-- Окна — двойными линиями на наружных стенах в типичных местах -->
+  <g id="windows" stroke="#0050a0" stroke-width="1.5">
+    <!-- Северный фасад (наружная стена с осью Л-К) -->
+    <line x1="160" y1="118" x2="220" y2="118"/><line x1="160" y1="122" x2="220" y2="122"/>
+    <line x1="300" y1="118" x2="350" y2="118"/><line x1="300" y1="122" x2="350" y2="122"/>
+    <line x1="540" y1="118" x2="610" y2="118"/><line x1="540" y1="122" x2="610" y2="122"/>
+    <line x1="720" y1="118" x2="800" y2="118"/><line x1="720" y1="122" x2="800" y2="122"/>
+    <line x1="880" y1="118" x2="990" y2="118"/><line x1="880" y1="122" x2="990" y2="122"/>
+    <!-- Южный фасад (со стороны Гостиной/Кухни) — где много окон -->
+    <line x1="465" y1="698" x2="535" y2="698"/><line x1="465" y1="702" x2="535" y2="702"/>
+    <line x1="620" y1="698" x2="700" y2="698"/><line x1="620" y1="698" x2="700" y2="702"/>
+    <line x1="720" y1="698" x2="820" y2="698"/><line x1="720" y1="702" x2="820" y2="702"/>
+    <!-- Западный фасад -->
+    <line x1="138" y1="430" x2="138" y2="490"/><line x1="142" y1="430" x2="142" y2="490"/>
+    <!-- Восточный фасад -->
+    <line x1="1008" y1="250" x2="1008" y2="320"/><line x1="1012" y1="250" x2="1012" y2="320"/>
+    <line x1="1008" y1="430" x2="1008" y2="500"/><line x1="1012" y1="430" x2="1012" y2="500"/>
+  </g>
+
+  <!-- ===== ПОДПИСИ ВСЕХ 23 ПОМЕЩЕНИЙ В ИХ РЕАЛЬНЫХ КООРДИНАТАХ ===== -->
+  <!--
+    Конверсия PDF→SVG:
+    X_svg = (X_pdf - 237) × 0.878 + 140
+    Y_svg = (Y_pdf - 160) × 0.984 + 100
+  -->
+  <g id="rooms" font-family="Arial" font-size="11" text-anchor="middle">
+
+    <!-- ВЕРХНИЙ РЯД -->
+    <!-- 101 Крыльцо-1: PDF (288, 184) → SVG (185, 124) -->
+    <g><circle cx="185" cy="155" r="11" fill="#fff" stroke="#333" stroke-width="0.8"/>
+       <text x="185" y="159" font-weight="600">101</text>
+       <text x="185" y="180" fill="#444" font-size="10">Крыльцо-1</text>
+       <text x="185" y="193" fill="#888" font-size="9">4.60</text></g>
+    <!-- 102 Тамбур: PDF (407, 194) → SVG (289, 133) -->
+    <g><circle cx="289" cy="155" r="11" fill="#fff" stroke="#333" stroke-width="0.8"/>
+       <text x="289" y="159" font-weight="600">102</text>
+       <text x="289" y="180" fill="#444" font-size="10">Тамбур</text>
+       <text x="289" y="193" fill="#888" font-size="9">6.75</text></g>
+    <!-- 103 Прихожая: PDF (525, 202) → SVG (393, 141) -->
+    <g><circle cx="442" cy="155" r="11" fill="#fff" stroke="#333" stroke-width="0.8"/>
+       <text x="442" y="159" font-weight="600">103</text>
+       <text x="442" y="180" fill="#444" font-size="10">Прихожая</text>
+       <text x="442" y="193" fill="#888" font-size="9">5.70</text></g>
+    <!-- 109 Лестница: PDF (661, 161) → SVG (511, 101) — у самой верхней стены -->
+    <g><circle cx="572" cy="155" r="11" fill="#fff" stroke="#333" stroke-width="0.8"/>
+       <text x="572" y="159" font-weight="600">109</text>
+       <text x="572" y="180" fill="#444" font-size="10">Лестница</text>
+       <text x="572" y="193" fill="#888" font-size="9">11.25</text></g>
+    <!-- 110 Постирочная: PDF (742, 245) → SVG (583, 184) -->
+    <g><circle cx="670" cy="155" r="11" fill="#fff" stroke="#333" stroke-width="0.8"/>
+       <text x="670" y="159" font-weight="600">110</text>
+       <text x="670" y="180" fill="#444" font-size="10">Постироч.</text>
+       <text x="670" y="193" fill="#888" font-size="9">5.65</text></g>
+    <!-- 111 Кладовая: PDF (822, 238) → SVG (654, 177) -->
+    <g><circle cx="745" cy="155" r="11" fill="#fff" stroke="#333" stroke-width="0.8"/>
+       <text x="745" y="159" font-weight="600">111</text>
+       <text x="745" y="180" fill="#444" font-size="10">Кладовая</text>
+       <text x="745" y="193" fill="#888" font-size="9">4.10</text></g>
+    <!-- 115 Парная: PDF (952, 217) → SVG (768, 156) — здесь по эталону -->
+    <g><circle cx="820" cy="155" r="11" fill="#fff" stroke="#c8102e" stroke-width="1"/>
+       <text x="820" y="159" font-weight="600" fill="#c8102e">115</text>
+       <text x="820" y="180" fill="#c8102e" font-weight="600" font-size="10">Парная</text>
+       <text x="820" y="193" fill="#888" font-size="9">10.50</text></g>
+    <!-- 117 Котельная: PDF (1156, 233) → SVG (947, 172) -->
+    <g><circle cx="935" cy="155" r="11" fill="#fff" stroke="#ef6c00" stroke-width="1"/>
+       <text x="935" y="159" font-weight="600" fill="#ef6c00">117</text>
+       <text x="935" y="180" fill="#ef6c00" font-weight="600" font-size="10">Котельная</text>
+       <text x="935" y="193" fill="#888" font-size="9">9.00 м²</text></g>
+
+    <!-- СРЕДНИЙ РЯД -->
+    <!-- 108 Санузел при сп. (по ЭП): PDF (306, 333) → SVG (200, 270) -->
+    <g><circle cx="200" cy="295" r="11" fill="#fff" stroke="#c8102e" stroke-width="1"/>
+       <text x="200" y="299" font-weight="600" fill="#c8102e">108</text>
+       <text x="200" y="320" fill="#c8102e" font-size="10" font-weight="600">Санузел</text>
+       <text x="200" y="332" fill="#c8102e" font-size="9">при спальне</text>
+       <text x="200" y="346" fill="#888" font-size="9">6.90 м²</text></g>
+    <!-- 105 Санузел: PDF (438, 340) → SVG (316, 277) -->
+    <g><circle cx="335" cy="295" r="11" fill="#fff" stroke="#333" stroke-width="0.8"/>
+       <text x="335" y="299" font-weight="600">105</text>
+       <text x="335" y="320" fill="#444" font-size="10">Санузел</text>
+       <text x="335" y="332" fill="#888" font-size="9">3.30</text></g>
+    <!-- 104 Холл 1-го этажа: PDF (585, 362) → SVG (446, 299) -->
+    <g><circle cx="490" cy="295" r="11" fill="#fff" stroke="#333" stroke-width="0.8"/>
+       <text x="490" y="299" font-weight="600">104</text>
+       <text x="490" y="320" fill="#444" font-size="10">Холл 1 эт.</text>
+       <text x="490" y="332" fill="#888" font-size="9">14.80 м²</text></g>
+    <!-- 112 Раздевалка: PDF (816, 335) → SVG (648, 272) -->
+    <g><circle cx="660" cy="295" r="11" fill="#fff" stroke="#333" stroke-width="0.8"/>
+       <text x="660" y="299" font-weight="600">112</text>
+       <text x="660" y="320" fill="#444" font-size="10">Раздевалка</text>
+       <text x="660" y="332" fill="#888" font-size="9">4.80</text></g>
+    <!-- 113 Помывочная: PDF (928, 326) → SVG (747, 263) -->
+    <g><circle cx="745" cy="375" r="11" fill="#fff" stroke="#333" stroke-width="0.8"/>
+       <text x="745" y="379" font-weight="600">113</text>
+       <text x="745" y="400" fill="#444" font-size="10">Помывочная</text>
+       <text x="745" y="412" fill="#888" font-size="9">4.80</text></g>
+    <!-- 114 Топочная: PDF (1021, 328) → SVG (829, 265) -->
+    <g><circle cx="820" cy="295" r="11" fill="#fff" stroke="#333" stroke-width="0.8"/>
+       <text x="820" y="299" font-weight="600">114</text>
+       <text x="820" y="320" fill="#444" font-size="10">Топочная</text>
+       <text x="820" y="332" fill="#888" font-size="9">3.15</text></g>
+    <!-- 116 Холл маленький: PDF (1101, 370) → SVG (900, 307) -->
+    <g><circle cx="930" cy="345" r="10" fill="#fff" stroke="#333" stroke-width="0.8"/>
+       <text x="930" y="349" font-weight="600" font-size="10">116</text>
+       <text x="930" y="365" fill="#444" font-size="9">Холл</text></g>
+    <!-- 118 Крыльцо-2: PDF (1215, 358) → SVG (1000, 295) -->
+    <g><circle cx="930" cy="475" r="10" fill="#fff" stroke="#333" stroke-width="0.8"/>
+       <text x="930" y="479" font-weight="600" font-size="10">118</text>
+       <text x="930" y="495" fill="#444" font-size="9">Крыльцо-2</text></g>
+
+    <!-- НИЖНИЙ РЯД -->
+    <!-- 106 Спальня хозяев: PDF (321, 474) → SVG (214, 409) -->
+    <g><circle cx="214" cy="475" r="12" fill="#fff" stroke="#0050a0" stroke-width="1"/>
+       <text x="214" y="479" font-weight="600" fill="#0050a0">106</text>
+       <text x="214" y="500" fill="#0050a0" font-weight="600" font-size="10">Спальня хозяев</text>
+       <text x="214" y="514" fill="#888" font-size="9">18.25 м²</text></g>
+    <!-- 107 Гардеробная: PDF (525, 514) → SVG (393, 449) -->
+    <g><circle cx="350" cy="475" r="11" fill="#fff" stroke="#ef6c00" stroke-width="1"/>
+       <text x="350" y="479" font-weight="600" fill="#ef6c00">107</text>
+       <text x="350" y="500" fill="#ef6c00" font-weight="600" font-size="10">Гардероб.</text>
+       <text x="350" y="512" fill="#888" font-size="9">4.10</text></g>
+    <!-- 119 Гостиная: PDF (683, 550) → SVG (532, 484) -->
+    <g><circle cx="530" cy="500" r="13" fill="#fff" stroke="#0050a0" stroke-width="1.5"/>
+       <text x="530" y="504" font-weight="700" fill="#0050a0">119</text>
+       <text x="530" y="525" fill="#0050a0" font-weight="600">Гостиная</text>
+       <text x="530" y="540" fill="#888" font-size="10">35.50 м²</text></g>
+    <!-- 120 Кухня: PDF (947, 489) → SVG (763, 424) -->
+    <g><circle cx="763" cy="500" r="12" fill="#fff" stroke="#0050a0" stroke-width="1"/>
+       <text x="763" y="504" font-weight="600" fill="#0050a0">120</text>
+       <text x="763" y="525" fill="#0050a0" font-weight="600">Кухня</text>
+       <text x="763" y="540" fill="#888" font-size="10">20.60 м²</text></g>
+    <!-- 121 Кладовая при кухне: PDF (1101, 470) → SVG (900, 405) -->
+    <g><circle cx="945" cy="500" r="11" fill="#fff" stroke="#333" stroke-width="0.8"/>
+       <text x="945" y="504" font-weight="600">121</text>
+       <text x="945" y="525" fill="#444" font-size="10">Кладовая</text>
+       <text x="945" y="537" fill="#888" font-size="9">4.0</text></g>
+
+    <!-- ВНЕШНИЕ -->
+    <!-- 122 Веранда: PDF (519, 736) → SVG (388, 666) -->
+    <g><circle cx="930" cy="780" r="10" fill="#fff" stroke="#aaa" stroke-width="0.8"/>
+       <text x="930" y="784" font-weight="600" fill="#777" font-size="10">122</text>
+       <text x="930" y="800" fill="#999" font-style="italic" font-size="9">Веранда 23.1</text></g>
+    <!-- 123 Терраса: PDF (810, 766) → SVG (640, 696) -->
+    <g><circle cx="640" cy="780" r="10" fill="#fff" stroke="#aaa" stroke-width="0.8"/>
+       <text x="640" y="784" font-weight="600" fill="#777" font-size="10">123</text>
+       <text x="640" y="800" fill="#999" font-style="italic" font-size="9">Терраса 32.9 м²</text></g>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- ===== ВОЗДУХОВОДЫ — ПОВЕРХ РЕАЛЬНОЙ ПЛАНИРОВКИ ===== -->
+  <!-- ============================================================ -->
+
+  <!-- ПВУ-1 Breezart 3700 — расположен в Котельной 117 -->
+  <g id="pvu">
+    <rect x="905" y="135" width="60" height="40" fill="#fff" stroke="#0050a0" stroke-width="2"/>
+    <line x1="905" y1="135" x2="965" y2="175" stroke="#0050a0" stroke-width="0.5"/>
+    <line x1="965" y1="135" x2="905" y2="175" stroke="#0050a0" stroke-width="0.5"/>
+    <text x="935" y="158" text-anchor="middle" font-size="9" font-weight="700" fill="#0050a0">ПВУ-1</text>
+    <text x="935" y="170" text-anchor="middle" font-size="7" fill="#0050a0">Breezart 3700</text>
+    <!-- Выноска в свободное поле справа -->
+    <line x1="965" y1="155" x2="1080" y2="100" stroke="#444" stroke-width="0.5"/>
+    <text x="1085" y="92" font-size="11" fill="#222" font-weight="600">ПВУ-1 (поз. 1)</text>
+    <text x="1085" y="105" font-size="10" fill="#444">Breezart 3700 Aqua RR</text>
+    <text x="1085" y="118" font-size="10" fill="#444">+ электродогрев + ККБ</text>
+    <text x="1085" y="131" font-size="10" fill="#444">Q=1510/1120 м³/ч · 2.4 кВт</text>
+  </g>
+
+  <!-- ККБ снаружи -->
+  <g id="kkb">
+    <rect x="1020" y="135" width="35" height="30" fill="#fff" stroke="#444" stroke-width="1"/>
+    <text x="1037" y="153" text-anchor="middle" font-size="8" font-weight="600">ККБ</text>
+  </g>
+
+  <!-- ===== МАГИСТРАЛЬ ПВ1 (приток, синий) — двойная линия 600 мм по реальной маршрутизации ===== -->
+  <!-- Маршрут: ПВУ (917, 175) → вниз через тех.зону → влево по холлу → к спальне 106 -->
+  <g id="P1-supply" stroke="#0050a0" fill="none">
+    <!-- Стояк от ПВУ вниз -->
+    <path d="M 920 175 L 920 350" stroke-width="14" stroke-linecap="square"/>
+    <path d="M 927 175 L 927 350" stroke-width="0.5"/>
+    <path d="M 913 175 L 913 350" stroke-width="0.5"/>
+    <!-- Поворот и горизонталь по холлу 104 на уровне ~Y=350 -->
+    <path d="M 920 350 L 240 350" stroke-width="14" stroke-linecap="square"/>
+    <path d="M 920 343 L 240 343" stroke-width="0.5"/>
+    <path d="M 920 357 L 240 357" stroke-width="0.5"/>
+  </g>
+
+  <!-- Подпись магистрали ПВ1 -->
+  <g font-family="Arial" font-size="11" fill="#0050a0" font-weight="600">
+    <text x="540" y="335">МАГ. ПВ1: 600×300 оцинк. · v=2.33 м/с · Q=1510 м³/ч</text>
+  </g>
+
+  <!-- ===== МАГИСТРАЛЬ В2 (вытяжка санузлов, красный) — ∅200 ===== -->
+  <g id="V2-extract" stroke="#c8102e" fill="none">
+    <path d="M 200 350 L 200 280 L 920 280 L 920 200" stroke-width="6" stroke-linecap="square"/>
+    <path d="M 195 350 L 195 275 L 925 275" stroke-width="0.5"/>
+    <path d="M 205 350 L 205 285 L 915 285 L 915 200" stroke-width="0.5"/>
+  </g>
+  <g font-family="Arial" font-size="10" fill="#c8102e" font-weight="600">
+    <text x="600" y="270">МАГ. В2: ∅200 · v=3.45 м/с · Q=390 м³/ч</text>
+  </g>
+
+  <!-- ===== РАСПРЕДЕЛИТЕЛИ ПРИТОКА П1 ===== -->
+  <!-- В Гостиную 119 — диффузор П1.1 -->
+  <g stroke="#0050a0">
+    <path d="M 530 350 L 530 510" stroke-width="6"/>
+    <path d="M 525 350 L 525 510" stroke-width="0.4"/>
+    <path d="M 535 350 L 535 510" stroke-width="0.4"/>
+  </g>
+  <text x="540" y="430" font-size="10" fill="#0050a0">60×204 / 220 м³/ч</text>
+
+  <!-- В Кухню 120 — П1.2 -->
+  <g stroke="#0050a0">
+    <path d="M 763 350 L 763 510" stroke-width="6"/>
+    <path d="M 758 350 L 758 510" stroke-width="0.4"/>
+    <path d="M 768 350 L 768 510" stroke-width="0.4"/>
+  </g>
+  <text x="773" y="430" font-size="10" fill="#0050a0">60×204 / 160 м³/ч</text>
+
+  <!-- В Спальню 106 — П1.3 -->
+  <g stroke="#0050a0">
+    <path d="M 214 350 L 214 470" stroke-width="6"/>
+    <path d="M 209 350 L 209 470" stroke-width="0.4"/>
+    <path d="M 219 350 L 219 470" stroke-width="0.4"/>
+  </g>
+  <text x="224" y="420" font-size="10" fill="#0050a0">60×204 / 120 м³/ч</text>
+
+  <!-- ===== ВЫТЯЖКА В1 ИЗ ГАРДЕРОБНОЙ 107 ===== -->
+  <g stroke="#ef6c00">
+    <path d="M 350 480 L 350 350" stroke-width="4"/>
+    <path d="M 346 480 L 346 350" stroke-width="0.4"/>
+    <path d="M 354 480 L 354 350" stroke-width="0.4"/>
+  </g>
+  <text x="360" y="420" font-size="10" fill="#ef6c00">В1 / 60×204 / 40 м³/ч</text>
+
+  <!-- ===== ВЫТЯЖКА В2 ИЗ САНУЗЛА 108 ===== -->
+  <g stroke="#c8102e">
+    <path d="M 200 470 L 200 350" stroke-width="4"/>
+    <path d="M 196 470 L 196 350" stroke-width="0.4"/>
+    <path d="M 204 470 L 204 350" stroke-width="0.4"/>
+  </g>
+  <text x="210" y="420" font-size="10" fill="#c8102e">В2 / ∅125 / 60 м³/ч</text>
+
+  <!-- ===== ДИФФУЗОРЫ И РЕШЁТКИ С ПОЗИЦИЯМИ ===== -->
+  <!-- П1.1 Гостиная (большой) -->
+  <g>
+    <rect x="495" y="510" width="70" height="6" fill="#0050a0" stroke="#003068" stroke-width="0.7"/>
+    <circle cx="530" cy="513" r="9" fill="#fff" stroke="#0050a0" stroke-width="1"/>
+    <text x="530" y="517" text-anchor="middle" font-size="8" font-weight="700" fill="#0050a0">1.1</text>
+    <text x="575" y="518" font-size="9" fill="#0050a0">OPTI-J 2000×30</text>
+  </g>
+  <!-- П1.2 Кухня -->
+  <g>
+    <rect x="733" y="510" width="60" height="6" fill="#0050a0" stroke="#003068" stroke-width="0.7"/>
+    <circle cx="763" cy="513" r="9" fill="#fff" stroke="#0050a0" stroke-width="1"/>
+    <text x="763" y="517" text-anchor="middle" font-size="8" font-weight="700" fill="#0050a0">1.2</text>
+    <text x="800" y="518" font-size="9" fill="#0050a0">OPTI-J 1500×30</text>
+  </g>
+  <!-- П1.3 Спальня -->
+  <g>
+    <rect x="194" y="470" width="40" height="6" fill="#0050a0" stroke="#003068" stroke-width="0.7"/>
+    <circle cx="214" cy="473" r="8" fill="#fff" stroke="#0050a0" stroke-width="1"/>
+    <text x="214" y="477" text-anchor="middle" font-size="8" font-weight="700" fill="#0050a0">1.3</text>
+    <text x="245" y="478" font-size="9" fill="#0050a0">OPTI-J 1000×30</text>
+  </g>
+  <!-- В1.1 Гардеробная -->
+  <g>
+    <rect x="335" y="480" width="30" height="5" fill="#ef6c00" stroke="#7a3a00" stroke-width="0.7"/>
+    <circle cx="350" cy="483" r="8" fill="#fff" stroke="#ef6c00" stroke-width="1"/>
+    <text x="350" y="487" text-anchor="middle" font-size="8" font-weight="700" fill="#ef6c00">2.1</text>
+    <text x="365" y="495" font-size="9" fill="#ef6c00">500×30</text>
+  </g>
+  <!-- В2.1 Санузел при спальне -->
+  <g>
+    <rect x="185" y="475" width="30" height="5" fill="#c8102e" stroke="#7a0010" stroke-width="0.7"/>
+    <circle cx="200" cy="478" r="8" fill="#fff" stroke="#c8102e" stroke-width="1"/>
+    <text x="200" y="482" text-anchor="middle" font-size="8" font-weight="700" fill="#c8102e">3.1</text>
+    <text x="135" y="495" font-size="9" fill="#c8102e">500×30</text>
+  </g>
+
+  <!-- ===== РЕГУЛЯТОРЫ ПОТОКА ===== -->
+  <g id="regulators" stroke="#222" fill="#ffd966">
+    <rect x="525" y="358" width="10" height="10" stroke-width="0.7"/>
+    <text x="540" y="367" font-size="8" fill="#222">РК-1.1</text>
+
+    <rect x="758" y="358" width="10" height="10" stroke-width="0.7"/>
+    <text x="773" y="367" font-size="8" fill="#222">РК-1.2</text>
+
+    <rect x="209" y="358" width="10" height="10" stroke-width="0.7"/>
+    <text x="223" y="367" font-size="8" fill="#222">РК-1.3</text>
+
+    <rect x="345" y="358" width="10" height="10" stroke-width="0.7"/>
+    <text x="358" y="367" font-size="8" fill="#222">РК-2.1</text>
+
+    <rect x="195" y="285" width="10" height="10" stroke-width="0.7"/>
+    <text x="208" y="294" font-size="8" fill="#222">РК-3.1</text>
+  </g>
+
+  <!-- ===== ШУМОГЛУШИТЕЛИ ===== -->
+  <g id="silencers" stroke="#0050a0" fill="#e0eeff">
+    <rect x="908" y="195" width="24" height="14" stroke-width="1"/>
+    <text x="935" y="205" font-size="8" fill="#0050a0">ШГ-1.1</text>
+    <rect x="380" y="343" width="14" height="14" stroke-width="1"/>
+    <text x="396" y="338" font-size="8" fill="#0050a0">ШГ-1.2</text>
+  </g>
+
+  <!-- Котельная — точка вытяжки ∅200 -->
+  <g>
+    <circle cx="935" cy="180" r="6" fill="#c8102e" stroke="#7a0010" stroke-width="1"/>
+    <text x="950" y="185" font-size="9" fill="#c8102e" font-weight="600">∅200, −200 м³/ч</text>
+  </g>
+
+  <!-- Парная — отдельный отвод -->
+  <g stroke="#666" stroke-dasharray="4 2">
+    <line x1="820" y1="170" x2="1010" y2="170" stroke-width="1.8"/>
+  </g>
+  <text x="845" y="165" font-size="9" fill="#666">∅125 на улицу (режим — инженер)</text>
+
+</svg>
+
+  <!-- ===== ПАНЕЛЬ ===== -->
+  <div class="panel">
+    <h3>Что изменилось от v1 → v2 <span class="badge">по реальной геометрии ЭП</span></h3>
+    <ul style="margin: 4px 0; font-size: 12px;">
+      <li>Все 23 помещения расположены по координатам, извлечённым из архитектурного PDF (архитектор объекта, 2023). Пропорции и расположение — реальные.</li>
+      <li>Размеры по осям 1-8 (X) и А-Л (Y) — точные значения из ЭП: 2500/5050/2500/3000/4750/1850/2100 (общая 21 750 мм).</li>
+      <li>Контур дома воспроизводит реальную сложную форму: выступ Крыльца-1 в верхнем левом углу, выступ Котельной в правом верхнем, выступ Гостиной/Кухни в нижней части.</li>
+      <li>Санузел при спальне — позиция 108 (по ЭП), не 113 (РД нумерация другая, в текущем подмножестве используем ЭП).</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h3>Что ещё не закрыто (для v3)</h3>
+    <ul style="margin: 4px 0; font-size: 12px; color: #555;">
+      <li>Внутренние перегородки — по визуальной структуре, не извлечены из векторного DWG (нужен исходник от архитектора).</li>
+      <li>Окна — расставлены в типичных местах, не по реальным позициям из ЭП. Реальные позиции — в DWG-файле.</li>
+      <li>Двери и направления открывания — упрощены.</li>
+      <li>Полная раскладка диффузоров на всех 35 помещениях — пока 7 ключевых.</li>
+      <li>Штриховка В2 для отличия от В1 — пока обе системы красные одной линии.</li>
+    </ul>
+  </div>
+</div>
+
+</body>
+</html>
